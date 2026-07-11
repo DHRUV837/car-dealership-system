@@ -33,6 +33,17 @@ public class VehicleController {
         return ResponseEntity.ok(vehicleService.getAllVehicles(pageable));
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<Page<VehicleDto>> searchVehicles(
+            @RequestParam(required = false) String make,
+            @RequestParam(required = false) String model,
+            @RequestParam(required = false) com.dealership.model.Category category,
+            @RequestParam(required = false) java.math.BigDecimal minPrice,
+            @RequestParam(required = false) java.math.BigDecimal maxPrice,
+            Pageable pageable) {
+        return ResponseEntity.ok(vehicleService.searchVehicles(make, model, category, minPrice, maxPrice, pageable));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<VehicleDto> getVehicle(@PathVariable Long id) {
         return ResponseEntity.ok(vehicleService.getVehicle(id));

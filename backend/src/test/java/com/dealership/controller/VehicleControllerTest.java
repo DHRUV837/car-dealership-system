@@ -74,4 +74,22 @@ class VehicleControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content[0].id").value(1L));
     }
+
+    @Test
+    void searchVehicles_ReturnsFilteredPage() throws Exception {
+        VehicleDto dto = new VehicleDto();
+        dto.setId(2L);
+        dto.setMake("Toyota");
+        Page<VehicleDto> page = new PageImpl<>(Collections.singletonList(dto));
+
+        when(vehicleService.searchVehicles(eq("Toyota"), any(), any(), any(), any(), any(Pageable.class)))
+                .thenReturn(page);
+
+        mockMvc.perform(get("/api/vehicles/search")
+                .param("make", "Toyota"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].id").value(2L))
+                .andExpect(jsonPath("$.content[0].make").value("Toyota"));
+    }
 }
+
