@@ -39,6 +39,10 @@ public class VehicleService {
         return vehicleRepository.findAll(pageable).map(this::mapToDto);
     }
 
+    public Page<VehicleDto> searchVehicles(String make, String model, com.dealership.model.Category category, java.math.BigDecimal minPrice, java.math.BigDecimal maxPrice, Pageable pageable) {
+        return null;
+    }
+
     public VehicleDto updateVehicle(Long id, VehicleDto request) {
         Vehicle vehicle = vehicleRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Vehicle not found"));

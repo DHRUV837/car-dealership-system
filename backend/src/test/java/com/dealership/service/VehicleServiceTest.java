@@ -62,4 +62,17 @@ class VehicleServiceTest {
         when(vehicleRepository.findById(1L)).thenReturn(Optional.empty());
         assertThrows(RuntimeException.class, () -> vehicleService.getVehicle(1L));
     }
+
+    @Test
+    void searchVehicles_FiltersApplied() {
+        // Mock the repository call to return a page of vehicles
+        Page<Vehicle> mockPage = new org.springframework.data.domain.PageImpl<>(java.util.Collections.emptyList());
+        when(vehicleRepository.findAll(any(org.springframework.data.jpa.domain.Specification.class), any(org.springframework.data.domain.Pageable.class)))
+                .thenReturn(mockPage);
+
+        vehicleService.searchVehicles("Toyota", null, null, new BigDecimal("10000"), null, org.springframework.data.domain.PageRequest.of(0, 10));
+
+        verify(vehicleRepository).findAll(any(org.springframework.data.jpa.domain.Specification.class), any(org.springframework.data.domain.Pageable.class));
+    }
 }
+
