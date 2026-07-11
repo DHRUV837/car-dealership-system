@@ -61,5 +61,19 @@ public class VehicleController {
         vehicleService.deleteVehicle(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PostMapping("/{id}/purchase")
+    public ResponseEntity<Void> purchaseVehicle(@PathVariable Long id) {
+        vehicleService.purchaseVehicle(id);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/{id}/restock")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Void> restockVehicle(@PathVariable Long id, @RequestParam int amount) {
+        vehicleService.restockVehicle(id, amount);
+        return ResponseEntity.ok().build();
+    }
 }
+
 

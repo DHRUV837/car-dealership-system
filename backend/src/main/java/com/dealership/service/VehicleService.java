@@ -12,9 +12,13 @@ import org.springframework.stereotype.Service;
 public class VehicleService {
     
     private final VehicleRepository vehicleRepository;
+    private final PurchaseStrategy purchaseStrategy;
+    private final RestockStrategy restockStrategy;
 
-    public VehicleService(VehicleRepository vehicleRepository) {
+    public VehicleService(VehicleRepository vehicleRepository, PurchaseStrategy purchaseStrategy, RestockStrategy restockStrategy) {
         this.vehicleRepository = vehicleRepository;
+        this.purchaseStrategy = purchaseStrategy;
+        this.restockStrategy = restockStrategy;
     }
 
     public VehicleDto createVehicle(VehicleDto request) {
@@ -40,7 +44,8 @@ public class VehicleService {
     }
 
     public Page<VehicleDto> searchVehicles(String make, String model, com.dealership.model.Category category, java.math.BigDecimal minPrice, java.math.BigDecimal maxPrice, Pageable pageable) {
-        return null;
+        org.springframework.data.jpa.domain.Specification<Vehicle> spec = com.dealership.repository.VehicleSpecification.filterBy(make, model, category, minPrice, maxPrice);
+        return vehicleRepository.findAll(spec, pageable).map(this::mapToDto);
     }
 
     public VehicleDto updateVehicle(Long id, VehicleDto request) {
@@ -59,6 +64,20 @@ public class VehicleService {
 
     public void deleteVehicle(Long id) {
         vehicleRepository.deleteById(id);
+    }
+
+    public void purchaseVehicle(Long id) {
+        Vehicle vehicle = vehicleRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Vehicle not found"));
+        purchaseStrategy.updateInventory(vehicle, 1);
+        vehicleRepository.save(vehicle);
+    }
+
+    public void restockVehicle(Long id, int amount) {
+        Vehicle vehicle = vehicleRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Vehicle not found"));
+        restockStrategy.updateInventory(vehicle, amount);
+        vehicleRepository.save(vehicle);
     }
 
     private VehicleDto mapToDto(Vehicle vehicle) {
