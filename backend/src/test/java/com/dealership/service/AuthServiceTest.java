@@ -61,7 +61,7 @@ class AuthServiceTest {
         savedUser.setRole(Role.USER);
 
         when(userRepository.save(any(User.class))).thenReturn(savedUser);
-        when(jwtUtil.generateToken("testuser")).thenReturn("jwt.token.here");
+        when(jwtUtil.generateToken("testuser", "USER")).thenReturn("jwt.token.here");
 
         AuthResponse response = authService.register(request);
 
