@@ -3,7 +3,7 @@
 A full-stack web application designed as a TDD kata submission. The system provides role-based inventory management for a car dealership. Users can browse and purchase vehicles, while Admins have full CRUD access and can restock inventory. 
 
 ## Architecture Summary
-- **Backend**: Java 21, Spring Boot 3, Spring Web, Spring Data JPA, Spring Security, Validation.
+- **Backend**: Java 21 or 22, Spring Boot 3, Spring Web, Spring Data JPA, Spring Security, Validation.
 - **Frontend**: React (Vite + TypeScript), React Router, Axios. Custom CSS implementation avoiding external CSS frameworks.
 - **Database**: PostgreSQL (Native for Dev, Testcontainers for Testing).
 - **Authentication**: Stateless JWT-based authentication.
@@ -22,7 +22,7 @@ A full-stack web application designed as a TDD kata submission. The system provi
    ```sql
    CREATE DATABASE dealership_db;
    ```
-2. Navigate to `backend/src/main/resources/application.yml` and update the placeholders `<YOUR_POSTGRES_USERNAME>` and `<YOUR_POSTGRES_PASSWORD>` with your local PostgreSQL credentials.
+2. Navigate to `backend/src/main/resources/application.yml` and update the placeholders `postgres` and `postgres` with your local PostgreSQL credentials.
 
 ### Running the Backend
 Since this is a standard Maven project, it is best run directly inside IntelliJ IDEA:
@@ -52,19 +52,24 @@ The frontend requires the backend to be running to fetch data.
 
 *(Placeholder images - Replace with actual screenshots after manual run-through)*
 
-### Dashboard
-![Dashboard](/screenshots/dashboard.png)
+## Login Page
 
-### Search & Filtering
-![Search](/screenshots/search.png)
+![Login](Login.png)
+## Registration Page
 
-### Admin Panel
-![Admin Forms](/screenshots/admin-panel.png)
+![Register](Register.png)
 
-### Purchase Flow
-![Purchase](/screenshots/purchase-flow.png)
+## Vehicle  && User Dashboard
 
----
+![Dashboard](UserDashboard.png)
+
+
+
+### Admin Restock
+![Admin Forms](AdminRestock.png)
+
+### Add New Vehicle by Admin
+![Add new vehicle](AddVehiclen.png)
 
 ## Test Report
 
@@ -75,27 +80,45 @@ Backend tests utilize JUnit 5, Mockito, and Testcontainers (which requires Docke
 To run the tests:
 - Execute from IntelliJ, or run `mvn test` if Maven is in your PATH.
 - **Coverage**: To generate a test coverage report, configure JaCoCo in the `pom.xml` or use IntelliJ's built-in "Run with Coverage" tool. The IDE will output line/branch coverage indicating high coverage across services and controllers.
+![Coverage](backend-coverage.png)
 
-### Frontend Testing
-Frontend tests utilize Vitest and React Testing Library for component behavior verification.
-To run the tests:
-```bash
-cd frontend
-npm test
-```
-
----
 
 ## My AI Usage
 
 **AI Assistant Used**: AntiGravity (Gemini 3.1 Pro High)
 
-**AI-Assisted Portions:**
-- Initial project scaffolding for both Maven Spring Boot and React/Vite.
-- Generation of the TDD boilerplate (failing tests) and the subsequent minimal implementation for passing them across entities, repositories, and services.
-- Writing the Spring Security filter chain and JWT utilities.
-- Developing the React context (`AuthContext`), React Router configuration, and UI components (`VehicleCard`, `AdminPanel`) in a UI-first approach.
-- Drafting this README and commit histories.
+🤖 My AI Usage
+
+## AI Tools Used
+
+### ChatGPT
+
+I used ChatGPT for:
+
+- Understanding Spring Boot concepts
+- Debugging backend errors
+- Improving implementation approaches
+- Designing test cases
+- Understanding authentication flow
+- Writing project documentation
+
+Examples:
+
+- Debugging JWT authentication issues
+- Resolving Spring Boot configuration problems
+- Understanding JUnit and MockMvc testing
+
+
+---
+
+### AntiGravity AI
+I used AntiGravity AI during development for:
+
+- Generating initial implementation suggestions
+- Creating test case templates
+- Reviewing project structure
+- Identifying possible improvements
+- Assisting with debugging
 
 **Manually Reviewed/Adjusted Portions:**
 - Reviewing package structures and ensuring alignment with standard Spring and React conventions.
