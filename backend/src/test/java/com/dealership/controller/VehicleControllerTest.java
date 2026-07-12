@@ -2,6 +2,10 @@ package com.dealership.controller;
 
 import com.dealership.dto.VehicleDto;
 import com.dealership.model.Category;
+import com.dealership.security.CustomUserDetailsService;
+import com.dealership.security.JwtAuthFilter;
+import com.dealership.security.JwtUtil;
+import com.dealership.security.SecurityConfig;
 import com.dealership.service.VehicleService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -9,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.Import;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -27,7 +32,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(VehicleController.class)
-@AutoConfigureMockMvc(addFilters = false) // Ignore security for pure controller slice test
+@AutoConfigureMockMvc(addFilters = false)
+@Import(SecurityConfig.class)// Ignore security for pure controller slice test
 class VehicleControllerTest {
 
     @Autowired
@@ -38,8 +44,16 @@ class VehicleControllerTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+    @MockBean
+    private JwtUtil jwtUtil;
+
+    @MockBean
+    private JwtAuthFilter jwtAuthFilter;
+    @MockBean
+    private CustomUserDetailsService customUserDetailsService;
 
     @Test
+    @WithMockUser(username = "admin", roles = "ADMIN")
     void createVehicle_ReturnsCreated() throws Exception {
         VehicleDto request = new VehicleDto();
         request.setMake("Ford");

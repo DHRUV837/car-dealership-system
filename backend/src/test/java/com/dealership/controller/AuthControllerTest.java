@@ -3,6 +3,8 @@ package com.dealership.controller;
 import com.dealership.dto.AuthResponse;
 import com.dealership.dto.LoginRequest;
 import com.dealership.dto.RegisterRequest;
+import com.dealership.security.JwtAuthFilter;
+import com.dealership.security.JwtUtil;
 import com.dealership.service.AuthService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -25,12 +27,14 @@ class AuthControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
-
+    @MockBean
+    private JwtAuthFilter jwtAuthFilter;
     @MockBean
     private AuthService authService;
 
     @Autowired
     private ObjectMapper objectMapper;
+
 
     @Test
     void register_ReturnsToken() throws Exception {
